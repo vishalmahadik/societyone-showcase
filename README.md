@@ -1,28 +1,54 @@
 # SocietyOne — Multi-Tenant Residential Society Management Platform
 
-**SocietyOne** is a multi-tenant residential community, finance, security, and operations management platform built with **Laravel 12**. It unifies maintenance billing, Razorpay Test Mode payments, gate visitor verification, complaint tracking, facility bookings, waste collection operations, and role-based governance inside a single tenant-isolated web application.
+**SocietyOne** is a full-featured, multi-tenant residential society, finance, security, and operations management platform built with **Laravel 12**. Beyond billing, visitor management, and complaints, it provides a public marketing website, 10 role-based portals, maker–checker financial controls, vendor & expense workflows, parcel & vehicle gate desks, facility scheduling, waste collection management, a versioned document vault, cross-module analytics, and immutable audit trails.
 
 > **Portfolio Showcase Repository**  
-> This repository contains the project overview, architecture highlights, core workflow documentation, and redacted UI screenshots using demo data. The application source code repository remains private.
+> This repository contains the project overview, complete module & architecture breakdown, workflow documentation, and redacted UI screenshots using demo data. The application source code repository remains private.
 
 ---
 
 ## Key Highlights
 
-- **Strict Multi-Tenant Isolation:** Society-scoped data boundaries across all operational modules, backed by team-scoped RBAC.
-- **10 Role-Based Portals:** Tailored workflows and permissions for `Super Admin`, `Society Admin`, `Manager`, `Committee Member`, `Treasurer`, `Accountant`, `Staff`, `Security Guard`, `Security Supervisor`, and `Resident`.
-- **Read-Only Super Admin Support Mode:** Audited support sessions allow platform administrators to inspect society state without mutating data, downloading private documents, or exporting records.
-- **Immutable Financial & Security Audit Trails:** Separate audit tracking for maintenance billing, payment postings/refunds, visitor gate activity, document access, and administrative changes.
+- **Strict Multi-Tenant Isolation:** Society-scoped data boundaries across all modules, enforced with team-scoped RBAC (`spatie/laravel-permission`).
+- **10 Role-Based Portals:** Tailored dashboards, navigation, and permissions for `Super Admin`, `Society Admin`, `Manager`, `Committee Member`, `Treasurer`, `Accountant`, `Staff`, `Security Guard`, `Security Supervisor`, and `Resident`.
+- **Maker–Checker Financial Controls:** Self-approval prevention on maintenance rules, billing batches, expenses, and payment approvals/verifications.
+- **Read-Only Super Admin Support Mode:** Audited support sessions allow platform administrators to troubleshoot any society without modifying data, exporting records, or downloading private documents.
+- **Immutable Audit Trails:** Dedicated audit logging across financial postings, maintenance billing, document access, gate security activity, and administrative changes.
 
 ---
 
-## Main Features
+## Complete Platform Modules & Features
 
-- **Society Structure & Onboarding:** Manage buildings, wings, floors, flats, owner/tenant allocations, family members, vehicles, operational staff, and token-based password setup links.
-- **Maintenance Billing & Finance:** Versioned billing rules, batch preview and approval lifecycle, automated flat bill generation, Razorpay Test Mode checkout & verified webhooks, payment receipts, refunds, expense approvals, other income, and ledger reports.
-- **Gate Security & Visitor Management:** Server-generated visitor gate passes (`VP-XXXXXX`), walk-in intercom/resident app approval, gate check-in/check-out logging, parcel deliveries with hashed pickup codes, vehicle gate logs, shift handovers, and security incident tracking.
-- **Helpdesk & Complaints:** Resident ticket filing with attachments, admin/manager triage and staff assignment, public replies vs. internal management notes, status transitions, and resolution history.
-- **Community & Facility Operations:** Scheduled notices & announcements with read tracking, meetings, exclusive/shared amenity bookings with slot-locking & approval controls, waste collection runs & issue reporting, document vault with expiry alerts, and in-app notifications.
+### 1. Public Website & Token-Based Onboarding
+- **Public Marketing Pages:** Dedicated Home, About, Features, Contact, Privacy Policy, and Terms & Conditions pages.
+- **Secure Onboarding & Auth:** No open public sign-ups; accounts are provisioned by administrators with single-use **Set Password** / **Reset Password** email links and profile/password self-service.
+
+### 2. Multi-Tenant Governance & Society Structure
+- **Super Admin Console:** Onboard new societies, manage platform-wide settings, and enter/exit audited read-only Support Mode.
+- **Society Users & Roles:** Create and manage role accounts (`Manager`, `Committee Member`, `Treasurer`, `Accountant`, `Security Guard`, `Security Supervisor`), switch roles, toggle status, and reissue onboarding links.
+- **Buildings, Floors & Flats:** Manage hierarchical society structure, flat types/areas, and occupancy status.
+- **Resident Lifecycle:** Owner/tenant flat allocations, move-out tracking, family member records, registered resident vehicles, and KYC document verification.
+- **Operational Staff & Tasks:** Staff profiles, staff document uploads/verification, status management, and assigned task tracking.
+
+### 3. Maintenance Billing, Payments, Expenses & Accounting
+- **Maintenance Rules & Billing Batches:** Versioned charge heads (`fixed`, `per_sqft`, `per_bhk`, `one_time`), vacant flat policies, late-fee assessment, batch preview, submit → approve → issue lifecycle, bill adjustments, voiding, and printable invoices.
+- **Payments, Razorpay Test Mode & Receipts:** Offline/bank payment recording and verification, Razorpay Test Mode checkout with server-side order creation, HMAC signature verification, idempotent webhook handling, official stamped receipts, allocations, reversals, and refunds.
+- **Expense & Vendor Management:** Expense categories, vendor registry, configurable approval matrix, multi-stage submit/approve/return/reject flows, correction approvals, vendor payouts, and invoice downloads.
+- **Finance Ledger & Reports:** Society finance dashboard, other income tracking, unified transaction ledger, aging reports, and CSV exports.
+
+### 4. Gate Security, Deliveries, Vehicles & Incidents
+- **Visitor Management:** Resident pre-approvals with server-generated `VP-XXXXXX` pass codes, walk-in registration at the gate with resident app or phone/intercom confirmation, live terminal polling/search, and check-in/check-out tracking.
+- **Delivery & Parcel Desk:** Resident parcel pre-announcements, gate parcel intake, **hashed pickup code** verification, handover/return tracking, and exports.
+- **Vehicle Gate & Shift Handovers:** Resident and visitor vehicle entry/exit logs, guard shift start/end logs, handover acknowledgements, and a unified **Real-Time Security Gate Feed**.
+- **Security Incidents & Emergency Directory:** Incident reporting, investigation updates, escalation, resolution with evidence attachments, plus an emergency contacts directory for residents and guards.
+
+### 5. Community, Facilities, Waste & Document Hub
+- **Helpdesk & Complaints:** Resident ticket filing with attachments, admin/manager triage and staff assignment, public replies vs. internal management notes, soft-delete/restore, and activity history.
+- **Notices & Announcements:** Draft/approval/scheduled auto-publishing (`notices:publish-scheduled`), targeted audiences (`Society`, `Resident`, `Staff`, `Security`, `Building`, `Wing`, `Floor`, `Flat`), attachments, and reader reports.
+- **Meetings & Amenities:** Meeting scheduling, RSVP, attendance, and minutes upload; exclusive and shared facility bookings with real-time slot availability, approval queues, blackout/closure conflict detection, and booking fees/deposits.
+- **Waste & Recycling Management:** Waste categories, collection areas, approved recurring schedules, staff-assigned collection runs, resident special pickup requests, issue reports linked to complaints, waste expense tracking, and analytics exports.
+- **Document Hub:** Categorized society and resident document vault with version history, review/publish/archive/restore controls, expiring-document tracking, and role-restricted private/financial access.
+- **Notifications, Reports & Audit Logs:** Role-aware in-app notification center (plus optional society email alerts), manual payment reminders, cross-module report exports, and audit log viewer.
 
 ---
 
