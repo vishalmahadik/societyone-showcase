@@ -103,6 +103,9 @@
 ![Razorpay Test Mode Payment Options](screenshots/payment-options.png)
 *Razorpay Standard Checkout in Test Mode showing UPI QR, Cards, Netbanking, Wallet, and Pay Later options for ₹3,100.*
 
+![Razorpay Test Mode Transactions Dashboard](screenshots/razorpay-dashboard-transaction.png)
+*Razorpay Test Mode Transactions dashboard confirming captured payment `pay_U8opCG1fiOr0hY` (₹3,100.00, `Captured` status) with Test Mode enabled.*
+
 ![Confirmed Payment History and Official Receipt](screenshots/04-payment-receipt.png)
 *Resident Payments & Receipts history showing confirmed test payment `TEST-PAY-202612-0001`, receipt `TEST-RCP-202612-0001`, and Download Receipt button.*
 
